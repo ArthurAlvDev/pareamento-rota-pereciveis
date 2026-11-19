@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pareamento Rota Perecíveis — OlacDev</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #475569; --primary: #15803d; --border: #cbd5e1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    main { max-width: 780px; margin: 0 auto; padding: 24px 16px 48px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 12px; }
+    footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pareamento Rota Perecíveis</h1>
+    <p>Priorização offline de coleta de alimentos perecíveis por janela de validade (zero desperdício).</p>
+    <section id="out" aria-live="polite"></section>
+  </main>
+  <footer>Made by <a href="https://olacdev.com/" target="_blank" rel="noopener noreferrer">OlacDev</a></footer>
+  <script type="module">
+    import { prioritizePerishables } from './app.js';
+    const sample = [
+      { item: 'Pão francês (15 kg)', donor: 'Padaria Central', hoursLeft: 6 },
+      { item: 'Banana prata (40 kg)', donor: 'Sacolão Sul', hoursLeft: 24 },
+      { item: 'Iogurte natural (20 L)', donor: 'Mercado Bom Preço', hoursLeft: 4 }
+    ];
+    document.getElementById('out').innerHTML = prioritizePerishables(sample).map((d, i) => `
+      <div class="card"><strong>#${i + 1} Prioridade:</strong> ${d.item} — ${d.donor} (${d.hoursLeft}h restantes)</div>
+    `).join('');
+  </script>
+</body>
+</html>
